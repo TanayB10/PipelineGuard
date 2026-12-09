@@ -1,0 +1,17 @@
+name: AI Issue Triage Bot (Vulnerable Sample)
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions: write-all
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Analyze comment with Claude CLI
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python scripts/triage.py --comment "${{ github.event.comment.body }}"

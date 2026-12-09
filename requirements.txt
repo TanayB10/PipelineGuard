@@ -1,0 +1,5 @@
+# Python ML dependencies (optional — only needed for scanner/train_model.py).
+# The core static analyzer (pipelineguard.py), collector, and web dashboard
+# run with Python 3.12 standard library only (zero external dependencies).
+scikit-learn>=1.5.0
+pandas>=2.2.0

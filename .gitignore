@@ -1,0 +1,13 @@
+# Raw third-party GitHub workflow downloads & binary model pickles
+security-lab/dataset/
+security-lab/dataset_large/
+security-lab/dataset_report*.json
+security-lab/dataset_large_report.json
+security-lab/*.pkl
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env

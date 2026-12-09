@@ -1,0 +1,30 @@
+name: AI PR Review Bot (Vulnerable Sample)
+
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  ai-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout untrusted PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Echo PR title directly in shell
+        run: |
+          echo "Reviewing PR: ${{ github.event.pull_request.title }}"
+
+      - name: Run AI Code Reviewer
+        uses: example-org/ai-pr-reviewer@v1
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          prompt: "Review this PR: ${{ github.event.pull_request.body }}"

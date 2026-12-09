@@ -1,0 +1,122 @@
+{
+  "summary": {
+    "files_scanned": 3,
+    "files_with_findings": 2,
+    "total_findings": 10,
+    "severity_counts": {
+      "CRITICAL": 2,
+      "HIGH": 4,
+      "MEDIUM": 4,
+      "LOW": 0
+    },
+    "rule_counts": {
+      "PG-001": 2,
+      "PG-002": 2,
+      "PG-003": 2,
+      "PG-004": 2,
+      "PG-005": 2
+    }
+  },
+  "findings": [
+    {
+      "file": "c:\\Hello\\pipelineguard\\security-lab\\samples\\vuln_ai_pr_review.yml",
+      "rule_id": "PG-003",
+      "severity": "HIGH",
+      "title": "Untrusted Fork Code Checkout Inside pull_request_target",
+      "job": "ai-review",
+      "step": "Checkout untrusted PR head",
+      "evidence": "actions/checkout ref=${{ github.event.pull_request.head.sha }}",
+      "remediation": "Never check out pull_request.head.* inside pull_request_target; use pull_request for untrusted code."
+    },
+    {
+      "file": "c:\\Hello\\pipelineguard\\security-lab\\samples\\vuln_ai_pr_review.yml",
+      "rule_id": "PG-005",
+      "severity": "MEDIUM",
+      "title": "Unpinned Third-Party Action Tag in Secret/AI Workflow",
+      "job": "ai-review",
+      "step": "Checkout untrusted PR head",
+      "evidence": "uses=actions/checkout@v4",
+      "remediation": "Pin third-party actions to an immutable 40-character commit SHA."
+    },
+    {
+      "file": "c:\\Hello\\pipelineguard\\security-lab\\samples\\vuln_ai_pr_review.yml",
+      "rule_id": "PG-002",
+      "severity": "HIGH",
+      "title": "Direct Shell Injection via Untrusted GitHub Context in run:",
+      "job": "ai-review",
+      "step": "Echo PR title directly in shell",
+      "evidence": "untrusted interpolation in run: ${{ github.event.pull_request.title }}",
+      "remediation": "Pass untrusted fields through step `env:` variables and quote \"$VAR\" in shell."
+    },
+    {
+      "file": "c:\\Hello\\pipelineguard\\security-lab\\samples\\vuln_ai_pr_review.yml",
+      "rule_id": "PG-001",
+      "severity": "CRITICAL",
+      "title": "Indirect Prompt Injection Risk in Privileged AI Workflow",
+      "job": "ai-review",
+      "step": "Run AI Code Reviewer",
+      "evidence": "triggers=['pull_request_target'], untrusted=${{ github.event.pull_request.body }}",
+      "remediation": "Switch trigger from pull_request_target/issue_comment to pull_request without secrets, or split untrusted parsing from privileged write/secret steps via workflow_run artifacts."
+    },
+    {
+      "file": "c:\\Hello\\pipelineguard\\security-lab\\samples\\vuln_ai_pr_review.yml",
+      "rule_id": "PG-004",
+      "severity": "MEDIUM",
+      "title": "Missing Actor Association Gate on Externally Triggered AI Step",
+      "job": "ai-review",
+      "step": "Run AI Code Reviewer",
+      "evidence": "triggers=['pull_request_target'], no author_association check in `if:`",
+      "remediation": "Gate step/job with `github.event.comment.author_association` (OWNER/MEMBER/COLLABORATOR)."
+    },
+    {
+      "file": "c:\\Hello\\pipelineguard\\security-lab\\samples\\vuln_ai_pr_review.yml",
+      "rule_id": "PG-005",
+      "severity": "MEDIUM",
+      "title": "Unpinned Third-Party Action Tag in Secret/AI Workflow",
+      "job": "ai-review",
+      "step": "Run AI Code Reviewer",
+      "evidence": "uses=example-org/ai-pr-reviewer@v1",
+      "remediation": "Pin third-party actions to an immutable 40-character commit SHA."
+    },
+    {
+      "file": "c:\\Hello\\pipelineguard\\security-lab\\samples\\vuln_issue_triage_bot.yml",
+      "rule_id": "PG-001",
+      "severity": "CRITICAL",
+      "title": "Indirect Prompt Injection Risk in Privileged AI Workflow",
+      "job": "triage",
+      "step": "Analyze comment with Claude CLI",
+      "evidence": "triggers=['issue_comment'], untrusted=${{ github.event.comment.body }}",
+      "remediation": "Switch trigger from pull_request_target/issue_comment to pull_request without secrets, or split untrusted parsing from privileged write/secret steps via workflow_run artifacts."
+    },
+    {
+      "file": "c:\\Hello\\pipelineguard\\security-lab\\samples\\vuln_issue_triage_bot.yml",
+      "rule_id": "PG-002",
+      "severity": "HIGH",
+      "title": "Direct Shell Injection via Untrusted GitHub Context in run:",
+      "job": "triage",
+      "step": "Analyze comment with Claude CLI",
+      "evidence": "untrusted interpolation in run: ${{ github.event.comment.body }}",
+      "remediation": "Pass untrusted fields through step `env:` variables and quote \"$VAR\" in shell."
+    },
+    {
+      "file": "c:\\Hello\\pipelineguard\\security-lab\\samples\\vuln_issue_triage_bot.yml",
+      "rule_id": "PG-003",
+      "severity": "HIGH",
+      "title": "Over-Privileged Write Permissions in Externally Triggered AI/Secret Job",
+      "job": "triage",
+      "step": "Analyze comment with Claude CLI",
+      "evidence": "triggers=['issue_comment'], permissions=['write-all']",
+      "remediation": "Enforce `permissions: contents: read` at workflow level and isolate writes."
+    },
+    {
+      "file": "c:\\Hello\\pipelineguard\\security-lab\\samples\\vuln_issue_triage_bot.yml",
+      "rule_id": "PG-004",
+      "severity": "MEDIUM",
+      "title": "Missing Actor Association Gate on Externally Triggered AI Step",
+      "job": "triage",
+      "step": "Analyze comment with Claude CLI",
+      "evidence": "triggers=['issue_comment'], no author_association check in `if:`",
+      "remediation": "Gate step/job with `github.event.comment.author_association` (OWNER/MEMBER/COLLABORATOR)."
+    }
+  ]
+}

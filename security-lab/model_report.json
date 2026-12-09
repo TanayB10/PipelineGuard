@@ -1,0 +1,187 @@
+{
+  "train_dev_count": 116,
+  "train_dev_pos": 44,
+  "holdout_test_count": 60,
+  "holdout_test_pos": 34,
+  "benchmarks": {
+    "Static_Rules_CRITICAL_only": {
+      "precision": 0.727,
+      "recall": 0.471,
+      "f1": 0.571,
+      "accuracy": 0.6,
+      "tn": 20,
+      "fp": 6,
+      "fn": 18,
+      "tp": 16
+    },
+    "Static_Rules_HIGH_or_CRITICAL": {
+      "precision": 0.718,
+      "recall": 0.824,
+      "f1": 0.767,
+      "accuracy": 0.717,
+      "tn": 15,
+      "fp": 11,
+      "fn": 6,
+      "tp": 28
+    },
+    "LogisticRegression_Struct_t0.50": {
+      "precision": 0.867,
+      "recall": 0.765,
+      "f1": 0.812,
+      "accuracy": 0.8,
+      "tn": 22,
+      "fp": 4,
+      "fn": 8,
+      "tp": 26,
+      "roc_auc": 0.879,
+      "pr_auc": 0.895
+    },
+    "LogisticRegression_Struct_cv_tuned_0.50": {
+      "cv_threshold": 0.5,
+      "precision": 0.867,
+      "recall": 0.765,
+      "f1": 0.812,
+      "accuracy": 0.8,
+      "tn": 22,
+      "fp": 4,
+      "fn": 8,
+      "tp": 26,
+      "roc_auc": 0.879,
+      "pr_auc": 0.895
+    },
+    "RandomForest_Struct_t0.50": {
+      "precision": 0.929,
+      "recall": 0.765,
+      "f1": 0.839,
+      "accuracy": 0.833,
+      "tn": 24,
+      "fp": 2,
+      "fn": 8,
+      "tp": 26,
+      "roc_auc": 0.908,
+      "pr_auc": 0.918
+    },
+    "RandomForest_Struct_cv_tuned_0.45": {
+      "cv_threshold": 0.45,
+      "precision": 0.848,
+      "recall": 0.824,
+      "f1": 0.836,
+      "accuracy": 0.817,
+      "tn": 21,
+      "fp": 5,
+      "fn": 6,
+      "tp": 28,
+      "roc_auc": 0.908,
+      "pr_auc": 0.918
+    },
+    "GradientBoosting_Struct_t0.50": {
+      "precision": 0.913,
+      "recall": 0.618,
+      "f1": 0.737,
+      "accuracy": 0.75,
+      "tn": 24,
+      "fp": 2,
+      "fn": 13,
+      "tp": 21,
+      "roc_auc": 0.911,
+      "pr_auc": 0.931
+    },
+    "GradientBoosting_Struct_cv_tuned_0.35": {
+      "cv_threshold": 0.35,
+      "precision": 0.926,
+      "recall": 0.735,
+      "f1": 0.82,
+      "accuracy": 0.817,
+      "tn": 24,
+      "fp": 2,
+      "fn": 9,
+      "tp": 25,
+      "roc_auc": 0.911,
+      "pr_auc": 0.931
+    },
+    "Hybrid_Struct_Plus_TFIDF_t0.50": {
+      "precision": 0.829,
+      "recall": 0.853,
+      "f1": 0.841,
+      "accuracy": 0.817,
+      "tn": 20,
+      "fp": 6,
+      "fn": 5,
+      "tp": 29,
+      "roc_auc": 0.888,
+      "pr_auc": 0.902
+    },
+    "Hybrid_Struct_Plus_TFIDF_cv_0.60": {
+      "cv_threshold": 0.6,
+      "precision": 0.871,
+      "recall": 0.794,
+      "f1": 0.831,
+      "accuracy": 0.817,
+      "tn": 22,
+      "fp": 4,
+      "fn": 7,
+      "tp": 27,
+      "roc_auc": 0.888,
+      "pr_auc": 0.902
+    }
+  },
+  "top_features_rf": [
+    {
+      "feature": "line_count",
+      "importance": 0.1608
+    },
+    {
+      "feature": "has_actor_gate_signal",
+      "importance": 0.1302
+    },
+    {
+      "feature": "num_steps",
+      "importance": 0.1113
+    },
+    {
+      "feature": "secret_ref_count",
+      "importance": 0.0805
+    },
+    {
+      "feature": "unpinned_actions",
+      "importance": 0.0781
+    },
+    {
+      "feature": "has_issue_comment",
+      "importance": 0.0641
+    },
+    {
+      "feature": "write_scope_count",
+      "importance": 0.0617
+    },
+    {
+      "feature": "num_jobs",
+      "importance": 0.0446
+    },
+    {
+      "feature": "pinned_sha_actions",
+      "importance": 0.0434
+    },
+    {
+      "feature": "has_persist_creds_false",
+      "importance": 0.041
+    }
+  ],
+  "holdout_errors_rf_tuned": {
+    "false_positives": [
+      "DragonOS-Community__DragonOS__claude-cr.yml",
+      "Kendenor__SaloneUI__gemini.yml",
+      "maptiler__maptiler-sdk-swift__gemini-invoke.yml",
+      "RPCS3__rpcs3__pr-labels.yml",
+      "uppinote20__claude-dashboard__claude-code-review-fork.yml"
+    ],
+    "false_negatives": [
+      "apache__beam__gemini_code_review.yml",
+      "cumsauce__friendSLOP__claude.yml",
+      "griddynamics__rosetta__repo-triage.yml",
+      "opengeos__leafmap__claude-code-review.yml",
+      "strapi__strapi__needs-qa-checklist.yml",
+      "TEN-framework__ten-framework__claude_code_review.yml"
+    ]
+  }
+}
