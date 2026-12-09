@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD): PipelineGuard
 
-**Owner:** Tanay Balakrishna (Product Manager & Security Researcher)  
+**Owner:** Tanay Balakrishna  
 **Version:** v1.0 (MVP Spec)  
 **Target Users:** AppSec Engineers, DevSecOps / Platform Teams, Open-Source Maintainers  
 
